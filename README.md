@@ -16,4 +16,3 @@
   - Port mặc định: `8086`
   - Database mặc định: MySQL 8.0 (`bt1_spring_security_7`), kèm profile dự phòng `h2` (`-Dspring-boot.run.profiles=h2`) và `sqlserver` (`-Dspring-boot.run.profiles=sqlserver`).
   - Tài khoản mẫu: `admin` / `123456` (Admin) và `user01` (`user01@gmail.com`) / `123456` (User).
-# SPRING-SECURITY7_BT1

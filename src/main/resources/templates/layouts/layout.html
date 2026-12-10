@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <title th:text="${(title != null and !#strings.isEmpty(title)) ? title + ' - ShopSpringBoot' : 'ShopSpringBoot'}">ShopSpringBoot</title>
+    <th:block th:replace="~{fragments/common-head :: commonAssets}"></th:block>
+    <link rel="stylesheet" th:href="@{/assets/css/site.css(v='20261210-v1')}">
+</head>
+</html>

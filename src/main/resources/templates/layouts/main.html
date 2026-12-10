@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      th:fragment="page(pageTitle, headExtra, content, scripts)">
+<head>
+    <title th:text="${(pageTitle != null and !#strings.isEmpty(pageTitle)) ? pageTitle + ' - ShopSpringBoot' : 'ShopSpringBoot'}">ShopSpringBoot</title>
+    <th:block th:replace="~{fragments/common-head :: commonAssets}"></th:block>
+    <link rel="stylesheet" th:href="@{/assets/css/site.css(v='20261210-v1')}">
+    <th:block th:replace="${headExtra}"></th:block>
+</head>
+<body class="d-flex flex-column min-vh-100"
+      th:classappend="${((currentPath == '/' or currentPath == '/index') and currentUser == null and (session == null or session.account == null)) ? 'landing-page' : ''}">
+
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <div class="app-main-wrap">
+        <th:block th:replace="${content}"></th:block>
+    </div>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+
+    <th:block th:replace="~{fragments/common-head :: validationJs}"></th:block>
+    <th:block th:replace="${scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      th:fragment="page(pageTitle, content, scripts)">
+<head>
+    <title th:text="${(pageTitle != null and !#strings.isEmpty(pageTitle)) ? pageTitle + ' - ShopSpringBoot Admin' : 'ShopSpringBoot Admin'}">ShopSpringBoot Admin</title>
+    <th:block th:replace="~{fragments/common-head :: commonAssets}"></th:block>
+    <link rel="stylesheet" th:href="@{/assets/css/admin.css(v='20261210-v1')}">
+</head>
+<body class="admin-page d-flex flex-column min-vh-100">
+
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <div class="app-main-wrap">
+        <div class="admin-shell">
+            <aside th:replace="~{fragments/sidebar :: adminSidebar}"></aside>
+            <div class="admin-workspace">
+                <th:block th:replace="${content}"></th:block>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+
+    <th:block th:replace="~{fragments/common-head :: validationJs}"></th:block>
+    <th:block th:replace="${scripts}"></th:block>
+</body>
+</html>
